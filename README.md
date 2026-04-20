@@ -139,7 +139,7 @@ npm run serve:outputs
     <item>最小可执行步骤 2。</item>
   </steps>
   <candidate_tools>
-    <item>runtime.search_tools</item>
+    <item>scene.list_scenes</item>
   </candidate_tools>
   <completion_criteria>完成的可验证标准。</completion_criteria>
 </plan>
@@ -148,10 +148,9 @@ npm run serve:outputs
 **工具调用**
 ```xml
 <tool_calls>
-  <tool_call tool="runtime.search_tools" id="call_search01">
+  <tool_call tool="scene.list_scenes" id="call_scene_list_01">
     <arguments>
-      <query>scene.select_objects</query>
-      <maxResults>3</maxResults>
+      <sessionId>default</sessionId>
     </arguments>
   </tool_call>
 </tool_calls>
@@ -161,13 +160,15 @@ npm run serve:outputs
 
 ```xml
 <tool_results>
-  <tool_result tool_call_id="call_search01" tool="runtime.search_tools" status="success">
+  <tool_result tool_call_id="call_scene_list_01" tool="scene.list_scenes" status="success">
     <outputs>...</outputs>
   </tool_result>
 </tool_results>
 ```
 
 然后模型继续选择输出 `<answer>/<ask_user>/<tool_calls>`（或在允许的阶段输出 `<plan>`）。
+
+参数类型说明：XML 参数值都是文本节点；运行时会基于工具的 JSON Schema 做类型校验与必要的类型 coercion（例如 schema 要求 integer 时，`<maxResults>3</maxResults>` 会被当作整数处理）。不需要 `<number>`/`<boolean>` 之类额外包装标签。
 
 ## 工具如何“被模型知道”
 
