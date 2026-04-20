@@ -1,261 +1,167 @@
-# XML Runtime Baseline
+# XML 工具运行时基线（XML Skill Runtime Baseline）
 
-This repository now runs directly from modular source JavaScript.
+这是一个面向大模型的本地“工具编排运行时”：模型用 **纯 XML** 输出下一步动作（`<answer>/<ask_user>/<plan>/<tool_calls>`），宿主只负责 **解析、校验、执行、回传 tool_results、失败则驱动 repair**，避免在宿主侧写一堆启发式路由与硬编码规则。
 
-## Layout
+## 你能用它做什么
 
-```text
-src/
-  aiRuntime/
-  jsonSchema/
-  outputServer/
-  pluginRegistry/
-  prompts/
-  shared/
-  xmlBaseline/
-prompts/
-  shared/
-  system/
-    core/
-    runtimeContext/
-    pluginCatalog/
-    pluginSkills/
-    partials/
-  xmlBaseline/
-    documentError/
-    repairHint/
-    syntaxValidationFailed/
-plugins/
-  drawing.generate/
-    skill/
-  text.echo/
-    skill/
-scripts/
-  CheckRuntime.js
-  RunAgent.js
-  StartOutputServer.js
-tests/
-  OpenAIChatClient.test.js
-  PluginRegistry.test.js
-  PromptRegistry.test.js
-  XmlBaseline.test.js
-  XmlSkillRuntime.test.js
-config.example.yaml
+- 把自然语言请求稳定地转换成可执行的 XML 工具调用。
+- 在工具/插件规模很大时，通过“渐进式披露”避免工具爆炸，让模型先用 `runtime.search_tools` 找到合适工具，再注入签名后执行。
+- 对模型输出做强校验（XML 合约 + JSON Schema 参数校验），失败时用 `<diagnostic>` 引导模型最小改动修复。
+- 统一接入：内置工具（scene/memory/runtime）、进程插件（plugins/*）、以及 MCP（可选）。
+- 产物（SVG/图片等）统一落盘到 `.outputs/` 并通过本地 HTTP 代理可访问。
+
+## 核心优势（为什么这套方案更稳）
+
+- **XML-first，模式一等对象**：普通回答也走 `<answer>`，不靠“没解析到 XML 就当文本”的兜底逻辑。
+- **强结构约束 + 自修复闭环**：解析失败、合约不匹配、schema 不通过都会触发 repair，直到输出符合契约或达到最大尝试次数。
+- **强类型参数**：每个工具的输入由 JSON Schema 定义，运行时会生成 TypeScript-like 签名注入给模型，减少“参数猜测”。
+- **渐进式工具披露**：默认只暴露搜索工具，模型先检索再执行，显著降低 token 与误选工具概率。
+- **可并行 tool calls**：工具声明 `contract.concurrency=parallel_safe` 时，同轮可并行执行，降低整体延迟。
+- **可插拔扩展面**：工具提供者、插件执行、MCP 发现、向量检索与 rerank 都是可替换模块。
+
+## 运行方式（Quickstart）
+
+1. 安装依赖
+
+```bash
+pnpm install
 ```
 
-## Runtime Layers
+2. 配置运行时（本地）
 
-- `aiRuntime`: OpenAI-compatible streaming client plus the main XML agent loop.
-- `xmlBaseline`: XML parsing, normalization, schema validation, and repair diagnostics.
-- `pluginRegistry`: manifest-driven plugin loading, environment resolution, process execution, artifact policy validation, and artifact persistence.
-- `outputServer`: localhost proxy server for every artifact stored in `.outputs`.
-- `prompts`: unified manifest-driven prompt system for system prompts, repair prompts, and plugin skill prompts.
-- `jsonSchema`: shared Ajv-based JSON schema compilation and validation helpers.
-- `shared`: reusable filesystem, markdown, config, and output runtime helpers.
+- 复制 [`config.example.yaml`](./config.example.yaml) 为 `config.yaml`
+- 填写 `openai.apiKey/baseURL/model`（OpenAI 兼容接口即可）
+- `config.yaml` 已在 `.gitignore` 中忽略，避免把密钥提交到仓库
 
-## Runtime Config
-
-Copy `config.example.yaml` to `config.yaml` (kept out of git) and fill in your local API keys.
-
-Root `config.yaml` controls the default runtime environment.
-
-```yaml
-timeZone: Asia/Shanghai
-
-outputs:
-  dir: .outputs
-
-prompts:
-  dir: prompts
-  strictVariables: true
-
-server:
-  host: 127.0.0.1
-  port: 4310
-  routePath: /artifacts
-
-openai:
-  apiKey: <configured in your workspace config>
-  baseURL: https://senapi.fun/v1
-  model: gemini-3-flash-preview
-  temperature: 0.4
-  maxOutputTokens: -1
-```
-
-`maxOutputTokens: -1` means the runtime omits `max_tokens` from the OpenAI-compatible request body.
-
-You can switch `server.host` to `localhost`, another IPv4 bind address, or override values at runtime.
-
-`prompts.strictVariables=true` makes prompt rendering fail fast when a template references a missing variable.
-
-`xmlRuntime` now also supports a staged decision catalog in `config.yaml`, so the host can separately define:
-
-- which outputs are legal in the initial decision turn
-- which outputs are legal after an accepted `<plan>`
-- which outputs are legal after executed `<tool_calls>`
-- whether XML must be a single top-level root with no surrounding prose
-
-## AI Runtime
-
-`XmlSkillRuntime` is the main agent loop.
-
-- It builds the layered system prompt from the runtime context and registered plugins.
-- It calls the model only through the OpenAI SDK chat-completions streaming API.
-- It concatenates streamed deltas so the full raw model output remains observable.
-- It applies a staged decision contract so each turn is constrained to the outputs allowed for that runtime phase.
-- It can accept a canonical `<answer>` XML block, a canonical `<ask_user>` XML block, a canonical `<plan>` XML block, or a canonical `<tool_calls>` XML block, depending on the active stage.
-- Internal decision routing is now XML-only, so even normal answers are handled through the same first-class mode registry instead of a resolver-only plain-text path.
-- It rejects multi-root XML responses like `<plan>...</plan><tool_calls>...</tool_calls>` instead of silently keeping the first root.
-- If the model emits invalid XML or invalid tool arguments, it sends repair diagnostics back through another streamed model turn while preserving the expected repair contract.
-- Repair diagnostics now include explicit `expected_output` constraints, derived protocol expectations, plus relevant `tool_signatures`, so the model can fix structure and arguments without guessing.
-- After each tool round, it returns canonical `<tool_results>` XML to the model and lets the model decide whether to emit `<answer>`, `<ask_user>`, or another `<tool_calls>` block.
-- When required user input is missing, the model can emit `<ask_user>` so the host can treat clarification as a first-class runtime outcome instead of collapsing it into a generic final answer.
-- Progressive disclosure is host-driven: `runtime.search_tools` can reveal hidden tools together with exact TypeScript-like input signatures before the model commits to XML arguments.
-- Execution strategy can be resolved by a system sub-agent (`xmlRuntime.executionStrategy.resolver.type=model_subagent`), and can optionally trigger an automatic plan-prefill turn (`xmlRuntime.executionStrategy.workflow.planPrefill.enabled=true`) so the main decision loop starts at the `after_plan` stage.
-- Context planning budgets are configurable via `xmlRuntime.contextPlanning` (for example, tool exposure candidate limits and rendered routing summaries).
-
-The default client implementation is `OpenAIChatClient`, configured with `baseURL`, `apiKey`, `model`, `temperature`, and `maxOutputTokens` from `config.yaml`.
-
-Run the agent from the terminal with:
+3. 运行 agent
 
 ```bash
 npm run agent -- "把 hello 变成大写"
 ```
 
-If your flow needs artifact URLs to stay reachable after the agent exits, keep the output server running in a separate terminal:
+4. 可选：启动本地 artifacts 代理服务
 
 ```bash
 npm run serve:outputs
 ```
 
-## Unified Prompt Spec
+## 运行时协议（模型输出契约）
 
-All runtime prompt types now use the same shape:
+模型每一轮必须输出且只能输出一个根节点：
 
-- `PromptManifest.json`: prompt metadata, kind, content type, template file, trim policy, and declared variables
-- `Template.md.liquid`: the actual prompt template
-- optional shared partials from the root `prompts/` tree
+**回答**
+```xml
+<answer>
+  <content>给用户的最终回复文本。</content>
+</answer>
+```
 
-Example prompt kinds in this repo:
+**澄清用户**
+```xml
+<ask_user>
+  <question>需要用户补充的一个关键信息是什么？</question>
+  <reason>为什么必须问这个问题才能继续。</reason>
+  <missing_inputs>
+    <item>bankId</item>
+  </missing_inputs>
+  <options>
+    <item>project</item>
+    <item>daily_log</item>
+  </options>
+  <answer_format>回复一个 bankId。</answer_format>
+</ask_user>
+```
 
-- `system`: main runtime orchestration prompt
-- `repair`: XML repair hint prompt
-- `message`: small runtime-generated messages such as XML parse errors
-- `pluginSkill`: model-facing guidance for individual plugins
+**计划（可选）**
+```xml
+<plan>
+  <summary>简短计划摘要。</summary>
+  <steps>
+    <item>最小可执行步骤 1。</item>
+    <item>最小可执行步骤 2。</item>
+  </steps>
+  <candidate_tools>
+    <item>runtime.search_tools</item>
+  </candidate_tools>
+  <completion_criteria>完成的可验证标准。</completion_criteria>
+</plan>
+```
 
-Runtime system prompts are assembled as layers:
+**工具调用**
+```xml
+<tool_calls>
+  <tool_call tool="runtime.search_tools" id="call_search01">
+    <arguments>
+      <query>scene.select_objects</query>
+      <maxResults>3</maxResults>
+    </arguments>
+  </tool_call>
+</tool_calls>
+```
 
-- `system_core`
-- `runtime_context`
-- `plugin_catalog`
-- `candidate_plugin_skills`
+工具执行后，宿主会回传：
 
-Use `buildRuntimeSystemPromptLayers()` when you need structured prompt sections, or `buildRuntimeSystemPromptStack()` when you want the fully joined system prompt plus layer metadata.
+```xml
+<tool_results>
+  <tool_result tool_call_id="call_search01" tool="runtime.search_tools" status="success">
+    <outputs>...</outputs>
+  </tool_result>
+</tool_results>
+```
 
-Template engine details:
+然后模型继续选择输出 `<answer>/<ask_user>/<tool_calls>`（或在允许的阶段输出 `<plan>`）。
 
-- Engine: `liquidjs`
-- File rendering uses `renderFileSync()`
-- `strictVariables`, `strictFilters`, and `ownPropertyOnly` are enabled
-- Shared partials can be imported from the configured root prompt directory
+## 工具如何“被模型知道”
 
-## Plugin Shape
+默认启用 `xmlRuntime.progressiveDisclosure.mode=search_only`：
 
-Each plugin lives under `plugins/<name>/` and contains:
+- 初始只暴露 `runtime.search_tools`（以及 `alwaysVisibleTools`）。
+- 模型需要更多能力时先调用 `runtime.search_tools`，宿主将命中的工具加入“本会话可见工具集”。
+- 下一轮通过 `# Visible Tools` 系统消息把这些可见工具的 **签名与用法** 注入给模型，再让模型输出 `<tool_calls>`。
 
-- `plugin.json`: manifest, keywords, execution metadata, artifact policy, config schema, input schema, outputs schema, `skillPromptFile`, and `modelGuidance`
-- `skill/PromptManifest.json`: plugin skill prompt manifest
-- `skill/Template.md.liquid`: plugin skill template
-- `index.js`: the executable entrypoint used directly by the runtime
-- `package.json`: optional local package metadata and dependencies
-- `.env.example`: documented plugin-local configuration
+## 向量嵌入与重排序（是否使用取决于配置）
 
-The runtime executes plugins straight from the source plugin folder with `node`. There is no plugin compile step.
+本项目里，向量/重排用于“检索型能力”内部（例如 `runtime.search_tools`、`memory.search_entries` 的 hybrid），宿主不拿分数替模型做路由。
 
-### Prompting Best Practice For Plugins
+开关位置：
 
-Keep plugin guidance concise and decision-oriented. The current runtime standard is:
+- 工具检索：`xmlRuntime.toolSearch.v1.embeddings.enabled` 与 `xmlRuntime.toolSearch.v1.rerank.enabled`
+- 记忆检索：`memory.search.v1.embeddings.enabled` 与 `memory.search.v1.rerank.enabled`
 
-- `description`: one-line routing summary for what the plugin does
-- `modelGuidance.whenToUse`: short trigger conditions for choosing the plugin
-- `modelGuidance.whenNotToUse`: short exclusion conditions
-- `modelGuidance.argumentNotes`: per-argument guidance for required and optional fields
-- `modelGuidance.successCriteria`: what a successful invocation must produce
-- `modelGuidance.caveats`: important limitations that affect tool choice
+默认示例配置里都是 `enabled: false`。若要启用，请配置 `apiKey/baseURL/model` 等参数，并提供可用的 OpenAI 兼容服务端点。
 
-Prefer these sections over long free-form prose. The generated plugin skill prompt is optimized around:
+## 插件系统与 artifacts
 
-- `When To Use`
-- `Avoid When`
-- `Required Inputs`
-- `Optional Inputs`
-- `Success Criteria`
-- `Returns`
-- `Call Rules`
-- `Caveats`
+- 每个插件位于 `plugins/<name>/`，用 `plugin.json` 声明输入/输出 schema、执行方式、artifact 策略与 skill prompt。
+- 运行时把 artifact 统一写入 `.outputs/`，并通过本地 server 以 `http://127.0.0.1:<port>/artifacts/<id>.<ext>` 访问。
 
-This mirrors prompt-engineering guidance from tool-use systems: give the model a clear routing rule, make required inputs explicit, avoid optional-parameter noise, and define success in observable terms.
+## 目录结构
 
-## Artifact Model
+```text
+src/
+  aiRuntime/        OpenAI 兼容 chat client + 主运行时
+  runtimeKernel/    决策阶段、XML 校验、repair、上下文注入策略
+  xmlBaseline/      XML 解析、归一化、schema 校验、diagnostic 输出
+  memoryBanks/      结构化 memory bank（含向量检索可选）
+  spatialMemory/    场景/空间 IR 与检索工具
+  prompts/          Manifest + Liquid 模板的统一提示词系统
+plugins/            进程插件（可产出 artifacts）
+tests/              单元测试（Node 直接执行）
+config.example.yaml 示例配置（可提交）
+config.yaml         本地配置（已忽略，不要提交）
+```
 
-Plugins declare artifact capability in `plugin.json`.
-
-- Plugins like `drawing.generate` set `artifacts.enabled=true` and declare allowed kinds.
-- Plugins like `text.echo` set `artifacts.enabled=false`.
-- Plugins return `artifactDrafts` in process stdout only when the manifest allows artifacts.
-- The runtime materializes every artifact inside `.outputs`.
-- The runtime infers MIME from the artifact extension with `mime-types`.
-- The runtime returns simple artifact records with `id`, `url`, `sizeMB`, `pluginName`, `createdAt`, and `timeZone`.
-- The runtime does not expose local filesystem paths to the model-facing layer.
-
-## Output Server
-
-Start the localhost artifact proxy with:
+## 开发与测试
 
 ```bash
-npm run serve:outputs
+npm run check
+npm test
 ```
 
-By default it serves artifact content from:
+说明：在某些受限环境下，进程插件测试可能会因为 `spawn EPERM` 失败（与系统权限/沙箱有关），不影响核心 XML 运行时逻辑。
 
-- `GET /artifacts/:id.:ext`
-- `GET /healthz`
+## 上传到 GitHub（建议做法）
 
-Artifacts are persisted only inside the workspace `.outputs` directory.
-
-## Workspaces
-
-The root package uses npm workspaces and includes `plugins/*` so plugin-local dependencies can stay isolated by package.
-
-## Spatial IR
-
-The repository is preparing a first-class Spatial IR / SceneMemory subsystem so the XML runtime can evolve from pure tool orchestration into `orchestration + structured internal memory`.
-
-The integration blueprint lives at:
-
-- `docs/SpatialIRIntegrationBlueprint.md`
-
-## Example Execution Block
-
-```json
-{
-  "execution": {
-    "type": "process",
-    "runtime": "node",
-    "entry": "./index.js",
-    "args": [],
-    "stdin": "json",
-    "stdout": "json",
-    "shell": false
-  }
-}
-```
-
-## Scripts
-
-- `npm run agent -- "..."`: run the OpenAI-compatible streaming agent loop
-- `npm run check`: load the runtime, config, prompt manifests, plugin manifests, and artifact policies directly from modular source
-- `npm run serve:outputs`: start the localhost artifact proxy server for `.outputs`
-- `npm test`: run the XML, prompt, plugin, streaming client, and agent runtime tests directly with Node
-- `npm run build`: alias of `npm run check`; no artifact build is required
+- 提交 `package.json` 与锁文件（`pnpm-lock.yaml` 或 `package-lock.json`，二选一）。
+- 不要提交 `node_modules/`、`.outputs/`、`.memory/`、`.temp/`、以及 `config.yaml`（本仓库已通过 `.gitignore` 处理）。
 
