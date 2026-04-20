@@ -101,16 +101,18 @@ xmlRuntime:
         maxDocuments: 24
   progressiveDisclosure:
     enabled: true
-    mode: search_only
+    # Recommended baseline: keep all tools visible while you are wiring up the runtime.
+    # Switch to search_only later when your tool catalog is large and you have embeddings enabled for runtime.search_tools.
+    mode: full
     maxVisibleTools: 8
-    alwaysVisibleTools:
-      - runtime.search_tools
+    alwaysVisibleTools: []
     visibleToolsContext:
       enabled: true
       maxTools: 8
       maxSkillTokens: 1400
     searchTool:
-      enabled: true
+      # runtime.search_tools requires xmlRuntime.toolSearch.v1.embeddings.enabled=true with a working embeddings service.
+      enabled: false
       name: runtime.search_tools
       maxResults: 6
   decisionModes:
@@ -265,4 +267,3 @@ xmlRuntime:
       maxRenderedToolCount: 8
     memoryRouting:
       maxRenderedBankCount: 5
-

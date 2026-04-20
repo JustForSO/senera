@@ -1,23 +1,81 @@
 # XML 工具运行时基线（XML Skill Runtime Baseline）
 
-这是一个面向大模型的本地“工具编排运行时”：模型用 **纯 XML** 输出下一步动作（`<answer>/<ask_user>/<plan>/<tool_calls>`），宿主只负责 **解析、校验、执行、回传 tool_results、失败则驱动 repair**，避免在宿主侧写一堆启发式路由与硬编码规则。
+这是一个面向大模型的本地“工具编排运行时”：模型用 **纯 XML** 输出下一步动作（`<answer>/<ask_user>/<plan>/<tool_calls>`），宿主只负责 **解析、校验、执行、回传 tool_results、失败则驱动 repair**。路由/工具选择/参数生成尽量由模型完成，策略与文案通过 `config.yaml + prompts/* 模板` 演进。
 
 ## 你能用它做什么
 
 - 把自然语言请求稳定地转换成可执行的 XML 工具调用。
-- 在工具/插件规模很大时，通过“渐进式披露”避免工具爆炸，让模型先用 `runtime.search_tools` 找到合适工具，再注入签名后执行。
-- 对模型输出做强校验（XML 合约 + JSON Schema 参数校验），失败时用 `<diagnostic>` 引导模型最小改动修复。
-- 统一接入：内置工具（scene/memory/runtime）、进程插件（plugins/*）、以及 MCP（可选）。
-- 产物（SVG/图片等）统一落盘到 `.outputs/` 并通过本地 HTTP 代理可访问。
+- 对模型输出做强校验（单一 XML root + JSON Schema 参数校验），失败时用 `<diagnostic>` 引导模型做“最小改动修复”。
+- 在工具/插件规模很大时，通过“渐进式披露（Progressive Disclosure）”控制工具注入：先发现能力，再暴露签名后执行。
+- 把 SVG / 场景文档 / 事件流编译进 **Spatial IR（空间数据库）**（落盘到 `.memory/scenes/*.json`），用 `scene.*` 做可复现的空间检索与时间线查询。
+- 把长期信息写入 **结构化 Memory Bank**（落盘到 `.memory/banks/*.json`，带 tags/entities/links/importance），用 `memory.*` 做可控的检索与回忆。
+- 统一接入：内置工具（scene/memory/runtime）、进程插件（`plugins/*`）、MCP 发现工具（可选）。
+- 产物（SVG/图片等）统一落盘到 `.outputs/`，可选通过本地 HTTP server 代理访问。
 
-## 核心优势（为什么这套方案更稳）
+## 能力与优势（按模块展开）
 
-- **XML-first，模式一等对象**：普通回答也走 `<answer>`，不靠“没解析到 XML 就当文本”的兜底逻辑。
-- **强结构约束 + 自修复闭环**：解析失败、合约不匹配、schema 不通过都会触发 repair，直到输出符合契约或达到最大尝试次数。
-- **强类型参数**：每个工具的输入由 JSON Schema 定义，运行时会生成 TypeScript-like 签名注入给模型，减少“参数猜测”。
-- **渐进式工具披露**：默认只暴露搜索工具，模型先检索再执行，显著降低 token 与误选工具概率。
-- **可并行 tool calls**：工具声明 `contract.concurrency=parallel_safe` 时，同轮可并行执行，降低整体延迟。
-- **可插拔扩展面**：工具提供者、插件执行、MCP 发现、向量检索与 rerank 都是可替换模块。
+### 配置即策略（YAML + Prompt 模板）
+
+- **决策阶段/输出模式可配置**：`xmlRuntime.decisionStages/*` 与 `xmlRuntime.decisionModes/*` 用 YAML 定义每个 stage 允许的 XML root、阶段指令、转移关系、提示词 hint。
+- **子代理可配置且独立模型参数**：`execution_strategy / turn_directive / plan_prefill` 都有独立 `llm/model/temperature/maxOutputTokens`，不与主模型复用。
+- **提示词全模板化**：所有系统提示词、repair hint、follow-up 指令来自 `prompts/**/PromptManifest.json + Template.md.liquid`，并支持 `prompts.strictVariables=true` 的变量缺失 fail-fast。
+- **预算与注入上限显式化**：可用 `maxToolRounds/maxPlanRounds/maxRepairAttempts/maxVisibleTools/maxSkillTokens` 控制“多轮、repair、工具注入”成本。
+
+### 系统子代理（Plan/Act/Answer 可拆分）
+
+- **Execution Strategy 子代理（默认开启）**：在主循环前输出 `<execution_strategy>`，推荐 `plan_then_act` 或 `direct_tool_or_answer` 或 `answer_directly`，避免宿主侧做启发式判断（`xmlRuntime.executionStrategy.resolver`）。
+- **Turn Directive 子代理（可选）**：输出 `<turn_directive>` 为下一轮收紧 `allowed_kinds`（例如明确只允许 `<answer>` 或只允许 `<tool_calls>`），把“下一步允许做什么”交给模型（`xmlRuntime.turnDirective`）。
+- **Plan Prefill 子代理（可选）**：在复杂/高风险任务先自动产出一份短 `<plan>`（`xmlRuntime.executionStrategy.workflow.planPrefill`）。
+
+### 运行时内核（XML 决策 + 多轮执行）
+
+- **模式一等对象**：同一套 XML 合约覆盖 `<answer>/<ask_user>/<plan>/<tool_calls>`，普通回答也走 `<answer>`。
+- **阶段化合约**：支持 `initial/after_plan/after_tool_results` 等 stage，每阶段只允许配置里声明的 root；拒绝“多 root 拼接”“混入非 XML 文本”。
+- **类型化参数**：工具输入用 JSON Schema 定义；XML -> JS object 后做 schema 校验（required/类型/范围/extra fields）。
+- **Repair 闭环**：校验失败回传 `<diagnostic>`（错误类型、指针定位、expected_output、可用 tool_signatures），要求模型只改坏掉的部分重新输出。
+- **工具结果对齐**：用 `tool_call_id` 将 `<tool_results>` 精确映射回 `<tool_calls>`，避免“结果串台”。
+- **并行工具（可选）**：工具声明 `contract.concurrency=parallel_safe` 且 `xmlRuntime.parallelToolCalls.enabled=true` 时，同一轮允许并行执行无依赖 calls。
+
+### 动态上下文工程（渐进式披露）
+
+- **可见工具集**：在 `search_only` 下，默认只暴露 `runtime.search_tools` 与 `alwaysVisibleTools`，其余工具在“未披露”状态不可直接调用。
+- **逐轮披露签名**：模型先 `runtime.search_tools` 找到候选工具，宿主将命中工具加入“会话可见集”，并在下一轮注入这些工具的签名与用法（`visibleToolsContext.maxTools/maxSkillTokens`）。
+- **避免工具爆炸**：把“全量工具说明”从初始化挪到按需注入，降低 token 成本与误选率。
+
+### 工具与插件统一抽象
+
+- **统一工具目录**：内置工具、进程插件（`plugins/*`）、MCP 发现工具都标准化成同一套“摘要 + 输入 schema + 合约 + intent guidance”。
+- **契约化执行**：工具显式声明 `domain/category/concurrency/effects(reads/writes)/outputs`，宿主可据此做并发与安全边界控制。
+- **TS-like 入参签名**：运行时把 JSON Schema 渲染成 TypeScript 风格签名（required/optional 一眼可见），减少模型“猜字段/猜类型”。
+
+### 空间数据库：Spatial IR / Scene Memory（可复现的空间与事件查询）
+
+这一块不是“文本记忆”，而是结构化 Spatial IR + 运行时索引（scene 落盘到 `.memory/scenes/*.json`；session 落盘到 `.memory/sessions/*.json`；snapshot 落盘到 `.memory/snapshots/<sceneId>/*.json`），适合做确定性的空间检索与事件时间线查询。
+
+- **导入/编译**：`scene.create_from_document` / `scene.import_svg` / `scene.create_from_event_flow` 将外部输入编译进 Spatial IR 并持久化。
+- **增量事件写入**：`scene.append_events` 只更新事件时间线，不重建对象图。
+- **结构化空间检索**：`scene.select_objects` 支持 reference/search/offset/point/neighbors 等模式，返回稳定 object ids 与命中理由。
+- **时间线检索**：`scene.select_events` 按 scene 或 object 查询事件；`scene.describe_object` 聚合对象 profile + relations + 最近事件。
+- **诊断/回放**：`scene.list_scenes` / `scene.get_stats` 检查“是否加载/规模/时间范围”；`scene.render_svg` 将 Spatial IR 投影回 SVG 便于回放。
+
+### 结构化记忆：Memory Banks（可控、可检索、可链接）
+
+- **默认库 + 自定义库**：`memory.list_banks` 查看内置分类库；`memory.define_bank` 在不改代码的情况下扩展分类体系（可带 routingProfile/aliases）。bank 落盘到 `.memory/banks/*.json`；session 落盘到 `.memory/bankSessions/*.json`；snapshot 落盘到 `.memory/bankSnapshots/<bankId>/*.json`。
+- **结构化写入**：`memory.write_entry` 支持 `tags/entities/aliases/importance/links/source`，把“长期信息”从自由文本里抽离出来。
+- **关系可遍历**：`memory.link_entries` 让 entry 之间形成显式图关系，后续可做 linked traversal。
+- **多种检索模式**：`memory.search_entries` 支持 `hybrid/recent/linked`，并可配置 embedding + rerank（落盘缓存到 `.memory/bankEmbeddings/*.json`）。
+- **精读与对齐**：`memory.read_entry` 返回 entry 详情 + 相关链接条目，避免“只给片段摘要”。
+
+### 检索组件：向量嵌入 + 重排序（可选，但可插拔）
+
+- **工具检索（runtime.search_tools）**：ToolSearchEngineV1 支持 embedding 检索、候选截断、rerank 重排、embedding cache（`.memory/toolSearch/toolEmbeddings.json`）。
+- **记忆检索（memory.search_entries hybrid）**：MemorySearchEngineV1 支持 embedding 检索 + rerank（可选）。
+- **重要原则**：检索分数只用于“检索输出排序”，宿主不拿分数替模型做路由；最终仍由模型通过 `<tool_calls>` 做选择。
+
+### 提示词系统（全模板化，便于演进）
+
+- 所有系统提示词/repair hint 都由 `PromptManifest.json + Template.md.liquid` 渲染，支持 partials 与严格变量校验（缺变量直接 fail fast）。
+- 这让“策略与文案”可在不改代码的情况下迭代，避免把长指令硬编码在 JS 里。
 
 ## 运行方式（Quickstart）
 
@@ -113,11 +171,12 @@ npm run serve:outputs
 
 ## 工具如何“被模型知道”
 
-默认启用 `xmlRuntime.progressiveDisclosure.mode=search_only`：
+默认示例配置推荐先用 `xmlRuntime.progressiveDisclosure.mode=full` 跑通主流程；当工具量变大时再切到 `search_only`：
 
-- 初始只暴露 `runtime.search_tools`（以及 `alwaysVisibleTools`）。
-- 模型需要更多能力时先调用 `runtime.search_tools`，宿主将命中的工具加入“本会话可见工具集”。
-- 下一轮通过 `# Visible Tools` 系统消息把这些可见工具的 **签名与用法** 注入给模型，再让模型输出 `<tool_calls>`。
+- `full`：在 system prompt 中直接注入可见工具签名，适合工具数量较少或你暂时不想接 embedding 服务。
+- `search_only`：初始只暴露 `runtime.search_tools`，模型先发现能力，再由宿主逐轮注入签名。
+
+注意：`search_only` 依赖 `runtime.search_tools`，它需要启用 `xmlRuntime.toolSearch.v1.embeddings.enabled=true` 并配置可用的 embedding 服务；否则请保持 `mode=full` 或关闭 progressive disclosure。
 
 ## 向量嵌入与重排序（是否使用取决于配置）
 
@@ -140,9 +199,16 @@ npm run serve:outputs
 ```text
 src/
   aiRuntime/        OpenAI 兼容 chat client + 主运行时
+  mcp/              MCP server/session/transport/discovery（可选）
+  outputServer/      本地 artifacts 代理服务
+  pluginRegistry/    进程插件注册与执行
   runtimeKernel/    决策阶段、XML 校验、repair、上下文注入策略
+  runtimeTools/      内置工具（scene/memory）
+  toolProviders/     工具 provider 适配层（builtin/plugin/mcp）
   xmlBaseline/      XML 解析、归一化、schema 校验、diagnostic 输出
+  jsonSchema/        JSON Schema 编译与 TS-like 签名渲染
   memoryBanks/      结构化 memory bank（含向量检索可选）
+  shared/            配置/文件系统/时间等公共模块
   spatialMemory/    场景/空间 IR 与检索工具
   prompts/          Manifest + Liquid 模板的统一提示词系统
 plugins/            进程插件（可产出 artifacts）
@@ -162,6 +228,5 @@ npm test
 
 ## 上传到 GitHub（建议做法）
 
-- 提交 `package.json` 与锁文件（`pnpm-lock.yaml` 或 `package-lock.json`，二选一）。
+- 提交 `package.json` 与锁文件（建议只保留一种：`pnpm-lock.yaml` 或 `package-lock.json`）。
 - 不要提交 `node_modules/`、`.outputs/`、`.memory/`、`.temp/`、以及 `config.yaml`（本仓库已通过 `.gitignore` 处理）。
-
