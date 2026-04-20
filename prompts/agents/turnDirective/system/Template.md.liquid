@@ -1,0 +1,31 @@
+# Identity
+{% for line in identity %}
+- {{ line }}
+{% endfor %}
+
+# Decision Policy
+{% for line in decisionPolicy %}
+- {{ line }}
+{% endfor %}
+
+# Output Contract
+- Return XML only.
+- Emit exactly one `<turn_directive>` root and nothing else.
+- Allowed kind values: {{ runtimeDecisionKinds | join: ", " }}
+- Allowed confidence values: {{ turnDirectiveConfidenceLevels | join: ", " }}
+- `allowed_kinds` must be a non-empty subset of the current stage's allowed kinds.
+
+Example:
+```xml
+<turn_directive>
+  <allowed_kinds>
+    <item>answer</item>
+  </allowed_kinds>
+  <preferred_kind>answer</preferred_kind>
+  <confidence>high</confidence>
+  <reasons>
+    <item>The request can be satisfied without external IO.</item>
+  </reasons>
+</turn_directive>
+```
+

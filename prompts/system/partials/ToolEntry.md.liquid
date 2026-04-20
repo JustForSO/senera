@@ -1,0 +1,13 @@
+- {{ tool.name }}{% if tool.source %} ({{ tool.source }}){% endif %}: {{ tool.description }}
+  provider: {% if tool.provider and tool.provider.summary %}{{ tool.provider.summary }}{% else %}provider metadata unavailable{% endif %}
+  contract: {% if tool.contract and tool.contract.summary %}{{ tool.contract.summary }}{% else %}no execution contract declared{% endif %}
+  intent: {% if tool.intent and tool.intent.summary %}{{ tool.intent.summary }}{% else %}no structured intent declared{% endif %}
+{% if tool.inputTypeSummary and tool.inputTypeSummary != "" %}
+  typed inputs: {{ tool.inputTypeSummary }}
+{% endif %}
+  use when: {% if tool.whenToUse.size > 0 %}{{ tool.whenToUse | join: '; ' }}{% else %}the description matches the user's request{% endif %}
+  required inputs: {% if tool.requiredInputs.size > 0 %}{{ tool.requiredInputs | join: ', ' }}{% else %}none{% endif %}
+  optional inputs: {% if tool.optionalInputs.size > 0 %}{{ tool.optionalInputs | join: ', ' }}{% else %}none{% endif %}
+  success: {% if tool.successCriteria.size > 0 %}{{ tool.successCriteria | join: '; ' }}{% else %}return schema-valid outputs{% endif %}
+  artifacts: {{ tool.artifacts.summary }}
+  avoid when: {% if tool.whenNotToUse.size > 0 %}{{ tool.whenNotToUse | join: '; ' }}{% else %}no specific exclusions declared{% endif %}

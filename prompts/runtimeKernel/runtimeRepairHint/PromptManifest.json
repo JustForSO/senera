@@ -1,0 +1,15 @@
+{
+  "name": "runtime.runtimeRepairHint",
+  "title": "Runtime Repair Hint",
+  "kind": "repair",
+  "description": "Repair instructions sent back to the model after runtime decision validation failures (stage-aware).",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "allowedOutputLabels": { "description": "Formatted allowed output labels, e.g. <answer>, <tool_calls>." },
+    "expectedOutput": { "description": "Expected output contract, including xmlOnly and singleRootRequired flags." },
+    "toolReferences": { "description": "Tool signature references available to the repair attempt." }
+  }
+}
+

@@ -1,0 +1,10 @@
+{
+  "name": "xmlBaseline.repairHint",
+  "title": "XML Repair Hint",
+  "kind": "repair",
+  "description": "Default repair instructions sent back to the model after XML validation failures.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {}
+}

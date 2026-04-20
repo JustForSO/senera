@@ -1,0 +1,9 @@
+# Available Tools
+{% render 'system/partials/ToolCatalogHeader', toolGroups: toolGroups, toolExposure: toolExposure, toolCatalog: toolCatalog %}
+{% if toolGroups.size > 0 %}
+{% for group in toolGroups %}
+{% render 'system/partials/ToolGroup', group: group %}
+{% endfor %}
+{% else %}
+- No tools registered.
+{% endif %}

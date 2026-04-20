@@ -1,0 +1,27 @@
+Rewrite the previous response only.
+Keep the same intent.
+Change as little as possible while fixing every reported issue.
+
+{% if allowedOutputLabels and allowedOutputLabels.size > 0 %}
+Return exactly one of the allowed output modes: {{ allowedOutputLabels | join: ", " }}.
+{% endif %}
+
+{% if expectedOutput.xmlOnly == true %}
+Return XML only. Do not add Markdown, prose, or code fences.
+{% elsif expectedOutput.requireSingleRoot == true %}
+If you return XML, emit exactly one top-level XML root.
+{% endif %}
+
+{% if expectedOutput.requireSingleRoot == true and expectedOutput.xmlOnly == true %}
+Emit exactly one top-level XML root and nothing else.
+{% endif %}
+
+{% if expectedOutput.allowMixedText == false and expectedOutput.xmlOnly != true %}
+If you choose XML, do not add any surrounding prose before or after it.
+{% endif %}
+
+{% if toolReferences and toolReferences.size > 0 %}
+Use the provided tool signatures and required inputs instead of guessing argument structure.
+{% endif %}
+
+Preserve tool names and any already-correct tool_call ids unless an issue explicitly requires changing them. (Ids are optional; the runtime may assign them if you omit them.)

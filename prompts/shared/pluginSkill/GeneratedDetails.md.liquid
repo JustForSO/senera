@@ -1,0 +1,59 @@
+## When To Use
+{% if whenToUse.size > 0 %}
+{% for item in whenToUse %}
+- {{ item }}
+{% endfor %}
+{% else %}
+- Use this plugin when its description clearly matches the user's request.
+{% endif %}
+
+{% if whenNotToUse.size > 0 %}
+## Avoid When
+{% for item in whenNotToUse %}
+- {{ item }}
+{% endfor %}
+
+{% endif %}
+## Input Signature
+```ts
+{{ inputTypeSignature }}
+```
+
+## Required Inputs
+{% if requiredInputFields.size > 0 %}
+{% for field in requiredInputFields %}
+- `{{ field.name }}`: {{ field.type }}{% if field.enumValues.size > 0 %}; one of {{ field.enumValues | join: ', ' }}{% endif %}{% if field.note %}; {{ field.note }}{% endif %}
+{% endfor %}
+{% else %}
+- No required inputs.
+{% endif %}
+
+## Optional Inputs
+{% if optionalInputFields.size > 0 %}
+{% for field in optionalInputFields %}
+- `{{ field.name }}`: {{ field.type }}{% if field.defaultValue %}; default `{{ field.defaultValue }}`{% endif %}{% if field.enumValues.size > 0 %}; one of {{ field.enumValues | join: ', ' }}{% endif %}{% if field.note %}; {{ field.note }}{% endif %}
+{% endfor %}
+{% else %}
+- No optional inputs.
+{% endif %}
+
+## Success Criteria
+{% for item in successCriteria %}
+- {{ item }}
+{% endfor %}
+
+## Returns
+- Outputs: {{ outputSummary }}
+- Artifacts: {{ artifactSummary }}
+
+## Call Rules
+- If any required input is missing, emit an `<ask_user>` block instead of guessing.
+- Omit optional inputs unless the user specified them or they materially affect the result.
+- Reuse returned artifact URLs; do not reference local filesystem paths.
+
+{% if caveats.size > 0 %}
+## Caveats
+{% for item in caveats %}
+- {{ item }}
+{% endfor %}
+{% endif %}

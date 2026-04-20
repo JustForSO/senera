@@ -1,0 +1,14 @@
+{
+  "name": "runtime.system.toolCatalog",
+  "title": "Tool Catalog",
+  "kind": "system",
+  "description": "Dynamic runtime tool routing summary for the current runtime.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "toolGroups": { "description": "Runtime tool groups ready for grouped rendering." },
+    "toolExposure": { "description": "Ranked tool exposure plan for the current request." },
+    "toolCatalog": { "description": "Prompt-time tool disclosure metadata for progressive capability reveal." }
+  }
+}

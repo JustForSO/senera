@@ -1,0 +1,88 @@
+{
+  "name": "drawing.generate",
+  "title": "Drawing Generate",
+  "description": "Create a deterministic local SVG placeholder image from a short prompt.",
+  "keywords": ["image", "artifact", "local", "svg"],
+  "envPrefix": "DRAWING_GENERATE",
+  "skillPromptFile": "skill/PromptManifest.json",
+  "packageFile": "package.json",
+  "execution": {
+    "type": "process",
+    "runtime": "node",
+    "entry": "./index.js",
+    "args": [],
+    "stdin": "json",
+    "stdout": "json",
+    "shell": false
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": "none",
+    "shell": false
+  },
+  "artifacts": {
+    "enabled": true,
+    "namespace": "drawing-generate",
+    "allowedKinds": ["image"],
+    "maxCount": 1
+  },
+  "modelGuidance": {
+    "whenToUse": [
+      "The user wants a quick placeholder image, visual mock, or local preview.",
+      "The user wants deterministic image output without calling a remote model."
+    ],
+    "whenNotToUse": [
+      "The user needs photoreal, high-fidelity, or model-generated artwork.",
+      "The user has not provided enough information to describe the image prompt."
+    ],
+    "successCriteria": [
+      "The returned image matches the requested subject or theme at a placeholder/mock level."
+    ],
+    "caveats": [
+      "This plugin generates SVG placeholders, not model-quality artwork."
+    ],
+    "argumentNotes": {
+      "prompt": "Keep this short and literal; describe the subject, scene, or theme.",
+      "width": "Only send this when output size matters.",
+      "height": "Only send this when output size matters.",
+      "background": "Omit this unless the user asked for a specific background color.",
+      "accent": "Omit this unless the user asked for a specific accent color."
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "ENABLED": { "type": "boolean", "default": true },
+      "TIMEOUT_MS": { "type": "integer", "minimum": 1, "default": 15000 },
+      "DEFAULT_WIDTH": { "type": "integer", "minimum": 128, "maximum": 2048, "default": 768 },
+      "DEFAULT_HEIGHT": { "type": "integer", "minimum": 128, "maximum": 2048, "default": 768 },
+      "BACKGROUND": { "type": "string", "default": "#f8fafc" },
+      "ACCENT": { "type": "string", "default": "#2563eb" }
+    },
+    "additionalProperties": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "prompt": { "type": "string", "minLength": 1 },
+      "width": { "type": "integer", "minimum": 128, "maximum": 2048 },
+      "height": { "type": "integer", "minimum": 128, "maximum": 2048 },
+      "background": { "type": "string" },
+      "accent": { "type": "string" }
+    },
+    "required": ["prompt"],
+    "additionalProperties": false
+  },
+  "outputsSchema": {
+    "type": "object",
+    "properties": {
+      "prompt": { "type": "string", "minLength": 1 },
+      "width": { "type": "integer", "minimum": 128 },
+      "height": { "type": "integer", "minimum": 128 },
+      "background": { "type": "string", "minLength": 1 },
+      "accent": { "type": "string", "minLength": 1 }
+    },
+    "required": ["prompt", "width", "height", "background", "accent"],
+    "additionalProperties": false
+  }
+}

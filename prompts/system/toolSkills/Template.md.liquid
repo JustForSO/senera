@@ -1,0 +1,8 @@
+# Candidate Tool Skills
+{% if candidateToolSkillGroups.size > 0 %}
+{% for group in candidateToolSkillGroups %}
+{% render 'system/partials/ToolSkillGroup', group: group %}
+{% endfor %}
+{% else %}
+- No candidate tool skills were injected.
+{% endif %}

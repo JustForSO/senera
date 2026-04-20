@@ -1,0 +1,20 @@
+{
+  "name": "runtime.decisionStagePrompt",
+  "title": "Runtime Decision Stage Prompt",
+  "kind": "system",
+  "description": "Per-turn stage contract injected as a system message to constrain the allowed XML decision roots.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "stageName": { "description": "Current stage name." },
+    "allowedOutputsSummary": { "description": "Rendered summary of allowed outputs for this turn." },
+    "xmlOnly": { "description": "Whether this stage requires XML-only outputs." },
+    "requireSingleRoot": { "description": "Whether the response must contain exactly one XML root." },
+    "allowMixedText": { "description": "Whether XML may be surrounded by text." },
+    "hasXmlProtocol": { "description": "Whether any allowed output uses the XML protocol." },
+    "modeHints": { "description": "Mode-specific hints derived from the decision-mode catalog." },
+    "instructions": { "description": "Rendered stage instruction lines." }
+  }
+}
+

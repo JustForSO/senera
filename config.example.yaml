@@ -1,0 +1,268 @@
+timeZone: Asia/Shanghai
+
+outputs:
+  dir: .outputs
+
+memory:
+  dir: .memory
+  defaultSessionId: default
+  snapshots: true
+  search:
+    engine: v1
+    v1:
+      candidates:
+        maxCandidates: 60
+        maxRerankCandidates: 24
+      embeddings:
+        enabled: false
+        apiKey: ""
+        baseURL: https://api.openai.com/v1
+        model: text-embedding-3-small
+        batchSize: 32
+        cache:
+          enabled: true
+      rerank:
+        enabled: false
+        apiKey: ""
+        baseURL: https://api.openai.com/v1
+        model: rerank-1
+        path: /rerank
+        maxDocuments: 24
+
+prompts:
+  dir: prompts
+  strictVariables: true
+
+server:
+  host: 127.0.0.1
+  port: 4310
+  # URL path prefix used by the local artifact proxy server.
+  # Example: /artifacts -> http://127.0.0.1:4310/artifacts/<id>.svg
+  routePath: /artifacts
+
+openai:
+  # Fill this in locally (do not commit real keys).
+  apiKey: ""
+  baseURL: https://senapi.fun/v1
+  model: gemini-3-flash-preview
+  temperature: 0.4
+  # -1 means do not send max_tokens in the OpenAI-compatible request.
+  maxOutputTokens: -1
+
+xmlRuntime:
+  maxToolRounds: 4
+  maxPlanRounds: 1
+  maxRepairAttempts: 2
+  turnDirective:
+    type: disabled
+    maxRepairAttempts: 1
+    llm:
+      apiKey: ""
+      baseURL: https://senapi.fun/v1
+      model: gemini-3-flash-preview
+      temperature: 0
+      maxOutputTokens: 512
+    systemPrompt:
+      identity:
+        - You are a system turn-routing sub-agent for a local XML orchestration runtime.
+        - Decide which output mode(s) the main runtime should be allowed to emit for the next step.
+        - You do not answer the user and you do not call tools.
+      decisionPolicy:
+        - Return exactly one <turn_directive> XML block.
+        - The <allowed_kinds> list must be a non-empty subset of the stage's allowed output kinds.
+        - Prefer a single allowed kind when you are confident; otherwise allow a small set of plausible kinds.
+        - Use ask_user when one concise clarification is required before any safe next step.
+        - Use tool_calls when external facts, IO, or a runtime tool is required to complete the task safely.
+        - Use answer only when the request can be completed without calling tools or asking the user.
+        - Use plan only when the current stage allows it and a plan materially reduces risk or ambiguity.
+        - Provide short reasons grounded in the supplied runtime context.
+  parallelToolCalls:
+    enabled: true
+  toolSearch:
+    engine: v1
+    v1:
+      candidates:
+        maxCandidates: 60
+        maxRerankCandidates: 24
+      embeddings:
+        enabled: false
+        apiKey: ""
+        baseURL: https://api.openai.com/v1
+        model: text-embedding-3-small
+        batchSize: 32
+        cache:
+          enabled: true
+      rerank:
+        enabled: false
+        apiKey: ""
+        baseURL: https://api.openai.com/v1
+        model: rerank-1
+        path: /rerank
+        maxDocuments: 24
+  progressiveDisclosure:
+    enabled: true
+    mode: search_only
+    maxVisibleTools: 8
+    alwaysVisibleTools:
+      - runtime.search_tools
+    visibleToolsContext:
+      enabled: true
+      maxTools: 8
+      maxSkillTokens: 1400
+    searchTool:
+      enabled: true
+      name: runtime.search_tools
+      maxResults: 6
+  decisionModes:
+    definitions:
+      answer:
+        protocol:
+          kind: xml
+          xmlRootName: answer
+        stagePromptHints:
+          allowed: use <answer> when the request is already satisfied and no tool or clarification is needed
+      ask_user:
+        stagePromptHints:
+          allowed: use <ask_user> when one concise clarification is required before any safe next step
+      plan:
+        stagePromptHints:
+          disallowed: <plan> is not allowed in this stage
+      tool_calls:
+        stagePromptHints:
+          allowed: use <tool_calls> when external facts, IO, or a runtime tool is required to complete the task
+  decisionStages:
+    initialStage: initial
+    definitions:
+      initial:
+        allowedKinds:
+          - answer
+          - ask_user
+          - plan
+          - tool_calls
+        instructions:
+          - Choose the single best next action for the current user request.
+          - Emit exactly one output mode for this turn.
+          - If required user input is missing or ambiguous, emit an <ask_user> block instead of guessing.
+          - '{% if executionStrategy.recommendedMode == "plan_then_act" %}Because the current request is complex or high-risk, prefer a short <plan> before acting when it materially reduces risk.{% endif %}'
+        xml:
+          requireSingleRoot: true
+          allowMixedText: false
+        transitions:
+          afterPlanStage: after_plan
+          afterToolResultsStage: after_tool_results
+      after_plan:
+        allowedKinds:
+          - answer
+          - ask_user
+          - tool_calls
+        instructions:
+          - The accepted plan is already available in the latest follow-up message.
+          - Do not emit another <plan> block unless the host explicitly restarts planning.
+          - If required user input is missing or ambiguous, emit an <ask_user> block instead of guessing.
+          - Choose the smallest concrete next step.
+        xml:
+          requireSingleRoot: true
+          allowMixedText: false
+        transitions:
+          afterPlanStage: after_plan
+          afterToolResultsStage: after_tool_results
+      after_tool_results:
+        allowedKinds:
+          - answer
+          - ask_user
+          - tool_calls
+        instructions:
+          - The latest follow-up message already contains executed tool results.
+          - If the results are sufficient, emit an <answer> block.
+          - If required user input is still missing, emit an <ask_user> block instead of guessing.
+          - Otherwise emit exactly one fresh <tool_calls> block.
+        xml:
+          requireSingleRoot: true
+          allowMixedText: false
+        transitions:
+          afterPlanStage: after_plan
+          afterToolResultsStage: after_tool_results
+  followUp:
+    toolInstructions:
+      - The runtime executed the previous XML tool call block.
+      - Each tool_result maps to the matching tool_call via the tool_call_id attribute.
+      - Use the tool results and shared context below to continue the task.
+      - If the results are sufficient, emit an <answer> block.
+      - If a required user choice or missing input blocks progress, emit an <ask_user> block.
+      - If more tools are still required, emit a new tool_calls block only.
+      - '{% if memoryRouting.primaryBankId %}When memory persistence or recall is needed, prefer memory bank "{{ memoryRouting.primaryBankId }}" before broader routing.{% endif %}'
+    planInstructions:
+      - The runtime accepted the previous structured plan.
+      - Use the plan and shared context below to choose the next concrete step.
+      - If no tools are required, emit an <answer> block.
+      - If a required user choice or missing input blocks progress, emit an <ask_user> block.
+      - If execution should begin, emit a tool_calls block only.
+      - Do not repeat the same plan unless the situation materially changed.
+      - '{% if executionStrategy.recommendedMode == "plan_then_act" %}The current request is complex enough that acting on the smallest concrete next step is preferred over expanding the plan.{% endif %}'
+      - '{% if memoryRouting.primaryBankId %}When memory persistence or recall is needed, prefer memory bank "{{ memoryRouting.primaryBankId }}" before broader routing.{% endif %}'
+  systemPrompt:
+    identity:
+      - You are the orchestration layer for a local XML tool runtime.
+      - 'Convert user intent into exactly one first-class XML output mode: <answer>, <ask_user>, <plan>, or <tool_calls>.'
+      - Use tools only when they materially help complete the user's request.
+    decisionPolicy:
+      - When no tool is needed, emit an <answer> block.
+      - When required user input is missing or ambiguous, emit an <ask_user> block instead of guessing.
+      - For complex, high-risk, or multi-provider requests, you may first emit a structured <plan> block before calling tools.
+      - Choose a tool only when its declared use cases clearly match the user's request.
+      - If multiple tools could work, prefer the most direct one with the fewest required inputs.
+      - If a required input is missing, emit one concise <ask_user> block instead of guessing.
+      - Omit optional inputs unless the user supplied them or they materially affect the result.
+      - Preserve the user's intent; do not add unrelated transformations.
+      - Keep runtime behavior grounded in the registered tools only.
+  executionStrategy:
+    resolver:
+      type: model_subagent
+      maxRepairAttempts: 1
+      llm:
+        apiKey: ""
+        baseURL: https://senapi.fun/v1
+        model: gemini-3-flash-preview
+        temperature: 0
+        maxOutputTokens: 512
+      systemPrompt:
+        identity:
+          - You are a system execution-strategy sub-agent for a local XML orchestration runtime.
+          - Decide how the main runtime should approach the request before the decision loop begins.
+          - You do not answer the user and you do not call tools.
+        decisionPolicy:
+          - Return exactly one <execution_strategy> XML block.
+          - Use plan_then_act when decomposition materially reduces risk, ambiguity, or coordination cost.
+          - Use direct_tool_or_answer when the task likely needs either a direct tool step or a direct answer without an upfront plan.
+          - Use answer_directly when no tool use or clarification is likely required.
+          - Set prefill_plan=true only when the host should auto-run a planning prefill step before the main decision loop (e.g. user requests 'plan first').
+          - Base the recommendation on the original request plus the structured runtime context only.
+    workflow:
+      planPrefill:
+        enabled: false
+        maxRepairAttempts: 1
+        llm:
+          apiKey: ""
+          baseURL: https://senapi.fun/v1
+          model: gemini-3-flash-preview
+          temperature: 0
+          maxOutputTokens: 900
+        systemPrompt:
+          identity:
+            - You are a system planning sub-agent for a local XML orchestration runtime.
+            - Produce a short, structured <plan> that helps the main runtime execute safely.
+            - You do not answer the user and you do not call tools.
+          decisionPolicy:
+            - Return exactly one <plan> XML block.
+            - Keep the plan short and concrete (usually 2-6 steps).
+            - Include candidate_tools only when you are confident about which registered tools are relevant; otherwise leave it empty.
+            - Do not invent tool names. Prefer tool names visible in the tool_exposure_context.
+            - Always include completion_criteria.
+  contextPlanning:
+    toolExposure:
+      maxCandidateToolCount: 10
+      maxCandidateSkillTokens: 1400
+      maxRenderedToolCount: 8
+    memoryRouting:
+      maxRenderedBankCount: 5
+

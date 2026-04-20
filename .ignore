@@ -1,0 +1,2 @@
+# Ignore every dot-prefixed directory anywhere in the workspace for search tools.
+**/.*/

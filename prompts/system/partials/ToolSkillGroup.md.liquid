@@ -1,0 +1,7 @@
+## {{ group.title }}
+{% if group.description and group.description != "" %}
+{{ group.description }}
+{% endif %}
+{% for skill in group.skills %}
+{% render 'system/partials/ToolSkillEntry', skill: skill %}
+{% endfor %}

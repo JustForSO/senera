@@ -1,0 +1,14 @@
+{
+  "name": "runtime.agent.planPrefill.system",
+  "title": "Plan Prefill Agent System Prompt",
+  "kind": "system",
+  "description": "System prompt for the plan-prefill sub-agent used by the XML runtime.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "identity": { "description": "Rendered identity instruction lines." },
+    "decisionPolicy": { "description": "Rendered decision-policy instruction lines." }
+  }
+}
+

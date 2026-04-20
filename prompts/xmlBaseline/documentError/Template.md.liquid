@@ -1,0 +1,9 @@
+{% if messageKind == "root_element" -%}
+Missing <{{ elementName }}> root element.
+{%- elsif messageKind == "child_element" -%}
+Missing <{{ elementName }}> element inside <{{ parentName }}>.
+{%- elsif messageKind == "attribute" -%}
+Missing required {{ ownerName }}@{{ attributeName }} attribute.
+{%- else -%}
+Missing required XML field.
+{%- endif %}

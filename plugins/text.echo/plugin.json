@@ -1,0 +1,76 @@
+{
+  "name": "text.echo",
+  "title": "Text Echo",
+  "description": "Apply a deterministic local text transform such as upper/lower casing.",
+  "keywords": ["text", "process", "baseline", "echo"],
+  "envPrefix": "TEXT_ECHO",
+  "skillPromptFile": "skill/PromptManifest.json",
+  "packageFile": "package.json",
+  "execution": {
+    "type": "process",
+    "runtime": "node",
+    "entry": "./index.js",
+    "args": [],
+    "stdin": "json",
+    "stdout": "json",
+    "shell": false
+  },
+  "permissions": {
+    "network": false,
+    "filesystem": "none",
+    "shell": false
+  },
+  "artifacts": {
+    "enabled": false,
+    "allowedKinds": []
+  },
+  "modelGuidance": {
+    "whenToUse": [
+      "The user wants a deterministic casing transform or exact echo-style text pass-through.",
+      "You need a minimal process-execution example without producing artifacts."
+    ],
+    "whenNotToUse": [
+      "The user wants semantic rewriting, summarization, translation, or other meaning-changing edits.",
+      "The requested transform is not covered by identity, upper, or lower."
+    ],
+    "successCriteria": [
+      "The returned text reflects the requested style exactly and preserves the original content otherwise."
+    ],
+    "caveats": [
+      "This plugin only supports identity, upper, and lower transforms."
+    ],
+    "argumentNotes": {
+      "text": "Pass the exact source text to transform.",
+      "style": "Only send this when the user requested upper or lower; otherwise omit it to use the default identity mode."
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "ENABLED": { "type": "boolean", "default": true },
+      "TIMEOUT_MS": { "type": "integer", "minimum": 1, "default": 5000 },
+      "PREFIX": { "type": "string", "default": "[echo] " },
+      "SUFFIX": { "type": "string", "default": "" }
+    },
+    "additionalProperties": true
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "text": { "type": "string", "minLength": 1 },
+      "style": { "type": "string", "enum": ["identity", "upper", "lower"], "default": "identity" }
+    },
+    "required": ["text"],
+    "additionalProperties": false
+  },
+  "outputsSchema": {
+    "type": "object",
+    "properties": {
+      "renderedText": { "type": "string", "minLength": 1 },
+      "style": { "type": "string", "enum": ["identity", "upper", "lower"] },
+      "length": { "type": "integer", "minimum": 0 }
+    },
+    "required": ["renderedText", "style", "length"],
+    "additionalProperties": false
+  }
+}

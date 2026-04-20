@@ -1,0 +1,11 @@
+{
+  "name": "runtime.agent.turnDirective.repairHint",
+  "title": "Turn Directive Agent Repair Hint",
+  "kind": "repair",
+  "description": "Repair instructions sent to the turn-directive sub-agent after invalid XML output.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {}
+}
+

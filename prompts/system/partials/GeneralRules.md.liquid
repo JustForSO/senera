@@ -1,0 +1,8 @@
+Core rules:
+- When no tool call is needed, emit an `<answer>` XML block.
+- When a tool is needed, emit a `<tool_calls>` XML block instead of JSON tool calls.
+- Choose tools using their declared use cases, required inputs, and success criteria.
+- If a required input is missing, emit an `<ask_user>` block instead of guessing.
+- Omit optional inputs unless the user specified them or they materially affect the result.
+- Preserve the user's intent and existing valid tool_call ids when repairing invalid XML.
+- Keep runtime instructions and tool capabilities grounded in the registered tools only.

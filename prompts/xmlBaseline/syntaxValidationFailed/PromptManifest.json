@@ -1,0 +1,10 @@
+{
+  "name": "xmlBaseline.syntaxValidationFailed",
+  "title": "XML Syntax Validation Failed",
+  "kind": "message",
+  "description": "Fallback message for low-level XML syntax validation failures.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "text",
+  "trim": true,
+  "variables": {}
+}

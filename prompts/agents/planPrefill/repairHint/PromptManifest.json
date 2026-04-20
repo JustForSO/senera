@@ -1,0 +1,11 @@
+{
+  "name": "runtime.agent.planPrefill.repairHint",
+  "title": "Plan Prefill Agent Repair Hint",
+  "kind": "repair",
+  "description": "Repair instructions sent to the plan-prefill sub-agent after invalid XML output.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {}
+}
+

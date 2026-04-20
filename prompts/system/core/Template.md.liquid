@@ -1,0 +1,12 @@
+# Identity
+{% for line in xmlRuntime.systemPrompt.identity %}
+- {{ line }}
+{% endfor %}
+
+# Decision Policy
+{% for line in xmlRuntime.systemPrompt.decisionPolicy %}
+- {{ line }}
+{% endfor %}
+
+# Output Contract
+{% render 'system/partials/OutputContract' %}

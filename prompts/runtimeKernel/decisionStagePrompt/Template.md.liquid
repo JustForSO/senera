@@ -1,0 +1,33 @@
+# Current Decision Stage
+- stage: {{ stageName }}
+- allowed outputs for this turn: {{ allowedOutputsSummary | default: "<answer>" }}
+- emit exactly one allowed output mode for this turn
+
+{% if xmlOnly %}
+- return XML only
+{% endif %}
+
+{% if requireSingleRoot %}
+{% if xmlOnly %}
+- emit exactly one top-level XML root
+{% else %}
+- if you emit XML, emit exactly one top-level XML root
+{% endif %}
+{% endif %}
+
+{% if hasXmlProtocol and allowMixedText != true %}
+{% if xmlOnly %}
+- do not add Markdown, prose, or code fences before or after the XML root
+{% else %}
+- if you emit XML, do not add Markdown, prose, or code fences before or after it
+{% endif %}
+{% endif %}
+
+{% for hint in modeHints %}
+- {{ hint }}
+{% endfor %}
+
+{% for instruction in instructions %}
+- {{ instruction }}
+{% endfor %}
+

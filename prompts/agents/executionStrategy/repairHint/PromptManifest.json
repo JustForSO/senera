@@ -1,0 +1,11 @@
+{
+  "name": "runtime.agent.executionStrategy.repairHint",
+  "title": "Execution Strategy Agent Repair Hint",
+  "kind": "repair",
+  "description": "Repair instructions sent to the execution-strategy sub-agent after invalid XML output.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {}
+}
+

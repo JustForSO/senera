@@ -1,0 +1,7 @@
+## {{ group.title }}
+{% if group.description and group.description != "" %}
+{{ group.description }}
+{% endif %}
+{% for tool in group.tools %}
+{% render 'system/partials/ToolEntry', tool: tool %}
+{% endfor %}

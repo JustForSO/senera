@@ -1,0 +1,32 @@
+# Identity
+{% for line in identity %}
+- {{ line }}
+{% endfor %}
+
+# Decision Policy
+{% for line in decisionPolicy %}
+- {{ line }}
+{% endfor %}
+
+# Output Contract
+- Return XML only.
+- Emit exactly one `<plan>` root and nothing else.
+- Always include `<completion_criteria>`.
+- Keep steps concrete and ordered.
+- Do not answer the user.
+- Do not emit `<tool_calls>`, `<answer>`, or `<ask_user>`.
+
+Example:
+```xml
+<plan>
+  <summary>High-level plan summary.</summary>
+  <steps>
+    <item>First concrete step.</item>
+  </steps>
+  <candidate_tools>
+    <item>tool.name</item>
+  </candidate_tools>
+  <completion_criteria>What makes the task complete.</completion_criteria>
+</plan>
+```
+

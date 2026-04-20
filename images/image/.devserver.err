@@ -1,0 +1,96 @@
+[2m18:58:16[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to load url /src/App.tsx (resolved id: E:/image/src/App.tsx) in E:/image/src/main.tsx. Does the file exist?
+[2m18:58:16[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to load url /src/styles.css (resolved id: E:/image/src/styles.css) in E:/image/src/main.tsx. Does the file exist?
+[2m18:58:56[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "./App" from "src/main.tsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mE:/image/src/main.tsx[39m:4:16
+[33m  2  |  import React from "react";
+  3  |  import ReactDOM from "react-dom/client";
+  4  |  import App from "./App";
+     |                   ^
+  5  |  import "./styles.css";
+  6  |  ReactDOM.createRoot(document.getElementById("root")).render([39m
+[2m18:58:56[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "./App" from "src/main.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mE:/image/src/main.tsx[39m:4:16
+[33m  2  |  import React from "react";
+  3  |  import ReactDOM from "react-dom/client";
+  4  |  import App from "./App";
+     |                   ^
+  5  |  import "./styles.css";
+  6  |  ReactDOM.createRoot(document.getElementById("root")).render([39m
+      at TransformPluginContext._formatLog (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28999:43)
+      at TransformPluginContext.error (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28996:14)
+      at normalizeUrl (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27119:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27177:32
+      at async Promise.all (index 3)
+      at async TransformPluginContext.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27145:4)
+      at async EnvironmentPluginContainer.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28797:14)
+      at async loadAndTransform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:22670:26)
+      at async viteTransformMiddleware (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:24542:20)
+[2m19:20:22[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/app/components/AppHero" from "src/app/App.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mE:/image/src/app/App.tsx[39m:1:20
+[33m  1  |  import { jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import AppHero from "@/app/components/AppHero";
+     |                       ^
+  3  |  import EventTimelinePanel from "@/app/components/EventTimelinePanel";
+  4  |  import ObjectListPanel from "@/app/components/ObjectListPanel";[39m
+      at TransformPluginContext._formatLog (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28999:43)
+      at TransformPluginContext.error (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28996:14)
+      at normalizeUrl (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27119:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27177:32
+      at async Promise.all (index 1)
+      at async TransformPluginContext.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27145:4)
+      at async EnvironmentPluginContainer.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28797:14)
+      at async loadAndTransform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:22670:26)
+      at async viteTransformMiddleware (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:24542:20)
+[2m19:21:48[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m Pre-transform error: Failed to resolve import "@/app/components/SceneCanvasPanel" from "src/app/App.tsx". Does the file exist?
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mE:/image/src/app/App.tsx[39m:6:29
+[33m  5  |  import QueryPanel from "@/app/components/QueryPanel";
+  6  |  import RasterLabEntry from "@/app/components/RasterLabEntry";
+  7  |  import SceneCanvasPanel from "@/app/components/SceneCanvasPanel";
+     |                                ^
+  8  |  import SceneSummaryBand from "@/app/components/SceneSummaryBand";
+  9  |  import SelectionInspectorPanel from "@/app/components/SelectionInspectorPanel";[39m
+[2m19:21:48[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/app/components/SceneCanvasPanel" from "src/app/App.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mE:/image/src/app/App.tsx[39m:6:29
+[33m  5  |  import QueryPanel from "@/app/components/QueryPanel";
+  6  |  import RasterLabEntry from "@/app/components/RasterLabEntry";
+  7  |  import SceneCanvasPanel from "@/app/components/SceneCanvasPanel";
+     |                                ^
+  8  |  import SceneSummaryBand from "@/app/components/SceneSummaryBand";
+  9  |  import SelectionInspectorPanel from "@/app/components/SelectionInspectorPanel";[39m
+      at TransformPluginContext._formatLog (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28999:43)
+      at TransformPluginContext.error (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28996:14)
+      at normalizeUrl (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27119:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27177:32
+      at async Promise.all (index 6)
+      at async TransformPluginContext.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27145:4)
+      at async EnvironmentPluginContainer.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28797:14)
+      at async loadAndTransform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:22670:26)
+      at async viteTransformMiddleware (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:24542:20)
+[2m22:27:38[22m [31m[1m[vite][22m[39m [31mInternal server error: Failed to resolve import "@/app/components/workbench/LeftWorkbenchPanel" from "src/app/App.tsx". Does the file exist?[39m
+  Plugin: [35mvite:import-analysis[39m
+  File: [36mE:/image/src/app/App.tsx[39m:2:31
+[33m  1  |  import { jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import AppHero from "@/app/components/AppHero";
+  3  |  import LeftWorkbenchPanel from "@/app/components/workbench/LeftWorkbenchPanel";
+     |                                  ^
+  4  |  import RightWorkbenchPanel from "@/app/components/workbench/RightWorkbenchPanel";
+  5  |  import SceneCanvasPanel from "@/app/components/SceneCanvasPanel";[39m
+      at TransformPluginContext._formatLog (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28999:43)
+      at TransformPluginContext.error (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28996:14)
+      at normalizeUrl (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27119:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27177:32
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:27145:4)
+      at async EnvironmentPluginContainer.transform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:28797:14)
+      at async loadAndTransform (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:22670:26)
+      at async viteTransformMiddleware (file:///E:/image/node_modules/.pnpm/vite@7.3.1_@types+node@24.12.0_tsx@4.21.0/node_modules/vite/dist/node/chunks/config.js:24542:20)
+^C

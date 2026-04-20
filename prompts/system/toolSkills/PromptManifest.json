@@ -1,0 +1,12 @@
+{
+  "name": "runtime.system.toolSkills",
+  "title": "Candidate Tool Skills",
+  "kind": "system",
+  "description": "Detailed skill prompts for a narrowed candidate runtime-tool set.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "candidateToolSkillGroups": { "description": "Candidate runtime-tool skills grouped for layered rendering.", "required": false }
+  }
+}

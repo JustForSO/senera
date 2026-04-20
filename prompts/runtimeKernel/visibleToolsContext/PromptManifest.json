@@ -1,0 +1,17 @@
+{
+  "name": "runtime.visibleToolsContext",
+  "title": "Runtime Visible Tools Context",
+  "kind": "system",
+  "description": "Per-turn tool visibility context injected as a system message when progressive disclosure is enabled.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "visibleToolNames": { "description": "All currently visible tool names for this session." },
+    "includedToolNames": { "description": "Visible tools whose full skill sections are included in this message." },
+    "omittedToolNames": { "description": "Visible tools omitted due to context budget." },
+    "skills": { "description": "Selected tool skill prompts to render." },
+    "searchToolName": { "description": "Tool catalog search capability name." }
+  }
+}
+

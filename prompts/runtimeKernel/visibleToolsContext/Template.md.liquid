@@ -1,0 +1,25 @@
+# Visible Tools
+The following tools are currently visible for this runtime session and may be used in `<tool_calls>`.
+
+{% if visibleToolNames and visibleToolNames.size > 0 %}
+Visible tools: {{ visibleToolNames | join: ", " }}
+{% endif %}
+
+{% if includedToolNames and includedToolNames.size > 0 %}
+Detailed signatures included for: {{ includedToolNames | join: ", " }}
+{% endif %}
+
+{% if skills and skills.size > 0 %}
+{% for skill in skills %}
+{% render 'system/partials/ToolSkillEntry', skill: skill %}
+{% endfor %}
+{% endif %}
+
+{% if omittedToolNames and omittedToolNames.size > 0 %}
+Other visible tools (details omitted to fit the context budget): {{ omittedToolNames | join: ", " }}
+{% endif %}
+
+{% if searchToolName and searchToolName != "" %}
+If the visible tool set is insufficient, call {{ searchToolName }} to reveal additional tools and their input signatures.
+{% endif %}
+

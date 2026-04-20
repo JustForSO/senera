@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Local runtime state
+.outputs/
+.memory/
+.temp/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local secrets / machine config
+.env
+.env.*
+!.env.example
+config.local.yaml
+config.yaml
+
+# OS / editor
+.DS_Store
+Thumbs.db

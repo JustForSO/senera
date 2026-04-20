@@ -1,0 +1,14 @@
+{
+  "name": "drawing.generate.skill",
+  "title": "Drawing Generate Skill Prompt",
+  "kind": "pluginSkill",
+  "description": "Model-facing guidance for the drawing.generate plugin.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "plugin": { "description": "Plugin manifest summary." },
+    "inputFields": { "description": "Normalized input field summaries." },
+    "outputFields": { "description": "Normalized output field summaries." }
+  }
+}

@@ -1,0 +1,10 @@
+## MCP Context
+- summary: {{ mcpContext.summary }}
+{% if mcpContext.serverCount and mcpContext.serverCount > 0 %}
+- connected servers: {{ mcpContext.serverCount }}
+{% for server in mcpContext.servers %}
+- server {{ server.serverId }} ({{ server.transport }}): tools {{ server.tools.size }}, resources {{ server.resources.size }}, prompts {{ server.prompts.size }}
+{% endfor %}
+{% else %}
+- connected servers: 0
+{% endif %}

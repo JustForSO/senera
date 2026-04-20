@@ -1,0 +1,17 @@
+{% if toolGroups.size > 0 %}
+- tool groups: {% for group in toolGroups %}{{ group.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+{% if toolCatalog.searchToolEnabled and toolCatalog.searchToolName %}
+- when a needed tool is not visible, call {{ toolCatalog.searchToolName }} to reveal the correct tool and its typed inputs before acting.
+{% endif %}
+{% if toolCatalog.summary and toolCatalog.summary != "" %}
+- {{ toolCatalog.summary }}
+{% endif %}
+{% if toolCatalog.disclosureEnabled and toolCatalog.hiddenGroups.size > 0 %}
+- hidden tool groups:
+{% for group in toolCatalog.hiddenGroups %}
+  - {{ group.title }} ({{ group.count }}): {{ group.toolNames | join: ', ' }}
+{% endfor %}
+{% endif %}
+{% else %}
+- tool groups: none
+{% endif %}

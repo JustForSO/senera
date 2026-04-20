@@ -1,0 +1,22 @@
+{% if skill.sections and skill.sections.size > 0 %}
+# Skill: {{ skill.name }}
+{% if skill.description and skill.description != "" %}
+{{ skill.description }}
+{% endif %}
+{% for section in skill.sections %}
+## {{ section.title }}
+{% if section.format == "code" and section.content and section.content != "" %}
+```{% if section.language and section.language != "" %}{{ section.language }}{% endif %}
+{{ section.content }}
+```
+{% else %}
+{% for item in section.items %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+{% endfor %}
+{% else %}
+{{ skill.skillMarkdown }}
+
+{% endif %}

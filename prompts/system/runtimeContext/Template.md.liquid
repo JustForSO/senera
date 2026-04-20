@@ -1,0 +1,5 @@
+# Runtime Context
+{% render 'system/partials/ArtifactRules', outputServer: outputServer, timeZone: timeZone %}
+{% render 'system/partials/SharedMemoryContext', activeSessionId: activeSessionId, memorySummary: memorySummary, memoryRouting: memoryRouting, toolExposure: toolExposure %}
+{% render 'system/partials/ExecutionStrategyContext', executionStrategy: executionStrategy %}
+{% render 'system/partials/McpContext', mcpContext: mcpContext %}

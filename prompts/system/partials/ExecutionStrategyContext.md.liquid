@@ -1,0 +1,11 @@
+## Execution Strategy
+- summary: {{ executionStrategy.summary }}
+- recommended mode: {{ executionStrategy.recommendedMode }}
+- complexity: {{ executionStrategy.complexity }}
+- risk: {{ executionStrategy.riskLevel }}
+{% if executionStrategy.sourceKind and executionStrategy.sourceKind.size > 0 %}
+- source: {{ executionStrategy.sourceKind }}
+{% endif %}
+{% if executionStrategy.reasons and executionStrategy.reasons.size > 0 %}
+- rationale: {{ executionStrategy.reasons | join: '; ' }}
+{% endif %}

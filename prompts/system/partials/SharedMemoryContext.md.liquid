@@ -1,0 +1,15 @@
+## Shared Structured Memory
+- active session: {{ activeSessionId }}
+- summary: {{ memorySummary }}
+{% if memoryRouting.primaryBankId or memoryRouting.candidateBankIds.size > 0 or memoryRouting.requestFocus != 'general' %}
+- memory routing summary: {{ memoryRouting.summary }}
+{% endif %}
+{% if memoryRouting.primaryBankId %}
+- preferred memory bank: {{ memoryRouting.primaryBankId }}
+{% endif %}
+{% if memoryRouting.candidateBankIds.size > 0 %}
+- candidate memory banks: {{ memoryRouting.candidateBankIds | join: ', ' }}
+{% endif %}
+{% if memoryRouting.requestFocus and memoryRouting.requestFocus != 'general' %}
+- memory request focus: {{ memoryRouting.requestFocus }}
+{% endif %}

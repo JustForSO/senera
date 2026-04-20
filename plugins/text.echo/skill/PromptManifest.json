@@ -1,0 +1,14 @@
+{
+  "name": "text.echo.skill",
+  "title": "Text Echo Skill Prompt",
+  "kind": "pluginSkill",
+  "description": "Model-facing guidance for the text.echo plugin.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "plugin": { "description": "Plugin manifest summary." },
+    "inputFields": { "description": "Normalized input field summaries." },
+    "outputFields": { "description": "Normalized output field summaries." }
+  }
+}

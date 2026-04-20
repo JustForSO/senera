@@ -1,0 +1,115 @@
+
+> spatial-memory-workbench@0.1.0 dev E:\image
+> vite "--host" "127.0.0.1" "--port" "4173"
+
+
+  [32m[1mVITE[22m v7.3.1[39m  [2mready in [0m[1m362[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4173[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m18:40:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/RasterLab.tsx[22m
+[2m18:43:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/RasterLab.tsx[22m
+[2m18:43:33[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/RasterLab.tsx[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/RasterLab.tsx[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SceneData.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SceneQueryEngine.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SvgImporter.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SvgTransform.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SceneQueryCompiler.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SceneQueryExecutor.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/RasterArtifactReport.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/RasterArtifacts.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/GeometryMath.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/ObjectReference.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SceneStore.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SpatialIr.ts[22m
+[2m18:58:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/SvgExporter.ts[22m
+[2m18:58:55[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m18:58:55[22m [36m[1m[vite][22m[39m changed tsconfig file detected: E:/image/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m18:58:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because vite config has changed
+[2m18:58:55[22m [36m[1m[vite][22m[39m server restarted.
+[2m18:59:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.tsx[22m
+[2m18:59:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ new dependencies optimized: [33mzustand, zod, fast-xml-parser, svg-path-parser[32m[39m
+[2m18:59:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ optimized dependencies changed. reloading[39m
+[2m19:20:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx[22m
+[2m19:21:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/app/components/AppHero.tsx[22m
+[2m19:22:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/app/components/SceneCanvasPanel.tsx[22m
+[2m19:25:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css[22m
+[2m19:26:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css[22m
+[2m19:35:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ new dependencies optimized: [33mpixelmatch, @resvg/resvg-wasm[32m[39m
+[2m19:35:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ optimized dependencies changed. reloading[39m
+[2m21:49:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/AppHero.tsx[22m
+[2m21:49:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/ObjectListPanel.tsx[22m
+[2m21:49:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/SelectionInspectorPanel.tsx[22m
+[2m21:50:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/QueryPanel.tsx[22m
+[2m21:50:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/EventTimelinePanel.tsx[22m
+[2m21:50:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/SceneCanvasPanel.tsx[22m
+[2m21:52:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/SceneSummaryBand.tsx[22m
+[2m21:52:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/RasterLabEntry.tsx[22m
+[2m21:52:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/RasterLab.tsx[22m
+[2m21:52:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/ObjectListPanel.tsx, /src/app/components/AppHero.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/RasterLab.tsx[22m
+[2m21:54:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css[22m
+[2m21:56:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/QueryPanel.tsx[22m
+[2m21:56:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/SceneCanvasPanel.tsx[22m
+[2m21:56:28[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css[22m
+[2m21:57:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx[22m
+[2m21:57:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/ObjectListPanel.tsx, /src/app/components/AppHero.tsx, /src/app/components/EventTimelinePanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/RasterLab.tsx, /src/app/components/SelectionInspectorPanel.tsx[22m
+[2m22:27:00[22m [36m[1m[vite][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m22:27:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css[22m
+[2m22:27:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m Re-optimizing dependencies because lockfile has changed
+[2m22:27:01[22m [36m[1m[vite][22m[39m server restarted.
+[2m22:27:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/app/styles.css[22m
+[2m22:27:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/AppHero.tsx[22m
+[2m22:28:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m22:29:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/ObjectListPanel.tsx[22m
+[2m22:29:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/SelectionInspectorPanel.tsx[22m
+[2m22:30:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/QueryPanel.tsx[22m
+[2m22:30:20[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx[22m
+[2m22:31:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/RasterLabEntry.tsx[22m
+[2m22:31:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css[22m
+[2m22:32:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/SceneCanvasPanel.tsx[22m
+[2m22:32:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/SceneCanvasGeometry.tsx[22m
+[2m22:33:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/RasterLabEntry.tsx[22m
+[2m22:40:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/AppHero.tsx[22m
+[2m22:40:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/workbench/LeftWorkbenchPanel.tsx, /src/app/styles.css[22m
+[2m22:40:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/components/workbench/RightWorkbenchPanel.tsx, /src/app/styles.css[22m
+[2m22:40:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/SceneCanvasPanel.tsx[22m
+[2m22:42:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/QueryPanel.tsx[22m
+[2m22:42:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx[22m
+[2m22:42:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/SelectionInspectorPanel.tsx[22m
+[2m22:42:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/RasterLabEntry.tsx[22m
+[2m01:08:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/app/styles.css[22m
+[2m01:09:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/ObjectListPanel.tsx[22m
+[2m01:09:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/AppHero.tsx[22m
+[2m01:09:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/QueryPanel.tsx[22m
+[2m01:16:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:18:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:19:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:19:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:22:28[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:22:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:27:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:27:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:28:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:29:19[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:32:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:33:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:33:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:34:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx[22m
+[2m01:34:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/SelectionInspectorPanel.tsx[22m
+[2m01:34:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx[22m
+[2m01:35:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/AppHero.tsx[22m
+[2m01:35:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx[22m
+[2m01:36:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:36:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/database/SpatialMemoryDatabase.ts[22m
+[2m01:36:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:36:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/database/SpatialMemoryDatabase.ts[22m
+[2m01:37:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/styles.css, /src/app/components/EventTimelinePanel.tsx, /src/app/components/ObjectListPanel.tsx, /src/app/components/QueryPanel.tsx, /src/app/components/SceneCanvasPanel.tsx, /src/app/components/SceneSummaryBand.tsx, /src/app/components/SelectionInspectorPanel.tsx, /src/app/components/AppHero.tsx, /src/app/RasterLab.tsx, /src/app/components/workbench/LeftWorkbenchPanel.tsx[22m
+[2m01:37:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/database/SpatialMemoryDatabase.ts[22m
+[2m01:45:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/spatial/SpatialIr.ts[22m
+[2m01:45:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/spatial/SpatialIr.ts[22m
+[2m01:50:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/spatial/ObjectReference.ts[22m
+[2m01:58:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/database/SpatialMemoryDatabase.ts[22m
+ ELIFECYCLE  Command failed with exit code 3221225786.

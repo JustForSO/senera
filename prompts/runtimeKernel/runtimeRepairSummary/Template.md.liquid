@@ -1,0 +1,11 @@
+{% case failureKind %}
+{% when "parse_failure" %}
+Rewrite the previous XML because it could not be parsed.
+{% when "contract_failure" %}
+Rewrite the previous XML because it did not match the runtime output contract.
+{% when "schema_failure" %}
+Rewrite the previous XML because one or more fields were invalid.
+{% else %}
+Rewrite the previous XML because it failed runtime validation.
+{% endcase %}
+

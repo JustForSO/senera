@@ -1,0 +1,149 @@
+Output modes:
+0. Stage rule
+   The current decision-stage message narrows which output modes are legal for this turn.
+   Emit exactly one mode per turn.
+   Never emit multiple top-level outputs such as `<ask_user>` plus `<tool_calls>` in the same response.
+1. Answer mode
+   Return XML only when no tool call or clarification is needed.
+   Put the full user-facing reply inside `<content>`.
+   Do not wrap it in Markdown, prose, or code fences.
+```xml
+<answer>
+  <content>Normal user-facing reply.</content>
+</answer>
+```
+2. Ask-user mode
+   Return XML only when you need one concise clarification from the user before any safe next step can proceed.
+   Do not wrap it in Markdown, prose, or code fences.
+```xml
+<ask_user>
+  <question>Which memory bank should I write to?</question>
+  <reason>The next tool call requires bankId.</reason>
+  <missing_inputs>
+    <item>bankId</item>
+  </missing_inputs>
+  <options>
+    <item>project</item>
+    <item>scratch</item>
+  </options>
+  <answer_format>Reply with one bank id.</answer_format>
+</ask_user>
+```
+3. Planning mode
+   Return XML only when a short execution plan will materially reduce risk or ambiguity.
+   Do not wrap it in Markdown, prose, or code fences.
+```xml
+<plan>
+  <summary>Short plan summary.</summary>
+  <steps>
+    <item>First concrete step.</item>
+  </steps>
+  <candidate_tools>
+    <item>tool.name</item>
+  </candidate_tools>
+  <completion_criteria>What makes the task complete.</completion_criteria>
+</plan>
+```
+4. Tool call mode
+   Return XML only. Do not wrap it in Markdown, prose, or code fences.
+
+XML tool call contract:
+```xml
+<tool_calls>
+  <tool_call tool="tool.name" id="call_ab12cd34">
+    <arguments>
+      <field>value</field>
+    </arguments>
+  </tool_call>
+</tool_calls>
+```
+
+Tool call id rules:
+- Include an `id` attribute when convenient. The runtime may assign an id if omitted.
+- If you include ids, keep them unique within the current `<tool_calls>` block.
+- Prefer short readable lowercase ids so later `<tool_result>` blocks stay easy to follow.
+- Example ids: `call_ab12cd34`, `call_fetch01`, `call_search_svg_import`.
+
+Argument encoding rules:
+- Strings: put the raw string in the element text.
+- Numbers: use plain numeric text such as `30` or `7.5`.
+- Booleans: use `true` or `false`.
+- Objects: encode as nested child elements.
+- Arrays: encode as repeated `<item>` children inside the parent field.
+- Optional fields: omit them when not needed.
+- Do not invent undeclared fields.
+
+Multiple tools:
+- When multiple tools are required in the same step, place multiple `<tool_call>` elements inside one `<tool_calls>` root.
+- Keep each tool call independent. `id` is optional, but if you provide it, keep it unique within the block (the runtime may assign ids if omitted).
+
+Tool results:
+- After the runtime executes tool calls, it will send back a `<tool_results>` block.
+- Each `<tool_result>` uses `tool_call_id="..."` to reference the original tool call.
+- After reading tool results, either emit an `<answer>` block, emit an `<ask_user>` block, or emit a fresh `<tool_calls>` block if another tool step is still needed.
+- After the runtime accepts a `<plan>` block, it will send back a `runtime_plan_follow_up` message with the accepted plan and refreshed shared context.
+- After a planning follow-up, emit an `<answer>` block, emit an `<ask_user>` block, or emit a fresh `<tool_calls>` block.
+
+Common mistakes:
+1. Wrong root element
+Bad:
+```xml
+<response>
+  <invoke tool="plugin.name">
+    <arguments />
+  </invoke>
+</response>
+```
+Good:
+```xml
+<tool_calls>
+  <tool_call tool="tool.name" id="call_ab12cd34">
+    <arguments />
+  </tool_call>
+</tool_calls>
+```
+
+2. Missing tool call id
+Acceptable (the runtime may assign ids so tool results remain unambiguous):
+```xml
+<tool_calls>
+  <tool_call tool="plugin.name">
+    <arguments />
+  </tool_call>
+</tool_calls>
+```
+Preferred (provide ids yourself):
+```xml
+<tool_calls>
+  <tool_call tool="tool.name" id="call_ab12cd34">
+    <arguments />
+  </tool_call>
+</tool_calls>
+```
+
+3. Wrong array encoding
+Bad:
+```xml
+<tags>portrait</tags>
+```
+Good:
+```xml
+<tags>
+  <item>portrait</item>
+</tags>
+```
+
+4. Wrong scalar type
+Bad:
+```xml
+<steps>abc</steps>
+```
+Good:
+```xml
+<steps>30</steps>
+```
+
+Repair policy:
+- When the runtime reports invalid XML or invalid arguments, rewrite the previous XML only.
+- Keep the same tool names and intended ids unless the error explicitly says one of them must change.
+- Fix every reported issue and change as little as possible.

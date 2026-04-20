@@ -1,0 +1,16 @@
+{
+  "name": "xmlBaseline.documentError",
+  "title": "XML Document Error Message",
+  "kind": "message",
+  "description": "Error text emitted when the XML envelope is missing required structure.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "text",
+  "trim": true,
+  "variables": {
+    "messageKind": { "description": "Error variant key." },
+    "elementName": { "description": "Relevant XML element name.", "required": false },
+    "parentName": { "description": "Relevant XML parent name.", "required": false },
+    "ownerName": { "description": "Attribute owner element.", "required": false },
+    "attributeName": { "description": "Attribute name.", "required": false }
+  }
+}

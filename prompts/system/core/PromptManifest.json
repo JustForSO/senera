@@ -1,0 +1,12 @@
+{
+  "name": "runtime.system.core",
+  "title": "Runtime System Core",
+  "kind": "system",
+  "description": "Core identity, decision policy, and output contract for the XML skill runtime.",
+  "templateFile": "Template.md.liquid",
+  "contentType": "markdown",
+  "trim": true,
+  "variables": {
+    "xmlRuntime": { "description": "Declarative XML runtime prompt policy and orchestration settings." }
+  }
+}
